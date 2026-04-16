@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "envvar-lint"
+version = "0.1.0"
+description = "Audit .env.example against env vars actually referenced in your code and docker-compose.yml"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Santiago Arteta" }]
+keywords = ["env", "dotenv", "linter", "12factor", "docker-compose", "configuration"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+envvar-lint = "envvarlint.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/sarteta/envvar-lint"
+Issues = "https://github.com/sarteta/envvar-lint/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
